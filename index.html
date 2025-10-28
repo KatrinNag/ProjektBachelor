@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinikum Wegfinder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <h1 class="app-title">Klinikum Wegfinder</h1>
+
+  <div class="control-bar">
+    <div class="control-group inline">
+      <label for="startSelect">Start</label>
+      <select id="startSelect" class="destination-dropdown"></select>
+    </div>
+
+    <div class="control-group inline">
+      <label for="destinationSelect">Ziel</label>
+      <select id="destinationSelect" class="destination-dropdown"></select>
+    </div>
+
+    <div class="control-group actions">
+      <button id="showRouteBtn" class="btn">Route anzeigen</button> <!-- dzt. unnutz - entfernen -->
+      <button id="qrBtn" class="btn ghost" style="display:none">QR-Code</button>
+     <!-- <button id="adminExportBtn" class="icon-btn" title="Admin-Export">👤</button> -->
+    </div>
+  </div>
+</header>
+
+    <div class="map-container">
+        <div id="mapContainer">
+            <svg id="routeOverlay" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet">
+            </svg>
+        </div>
+        
+        <div id="routeInfo" class="route-info" style="display: none;">
+            <h4>Route vom Haupteingang</h4>
+            <div id="routeDetails"></div>
+        </div>
+    </div>
+
+	<div id="qrModal" class="qr-modal" style="display:none">
+	  <div class="qr-card">
+		<h4>QR-Code zur Route</h4>
+		<div id="qrContainer" class="qr-box"></div>
+		<div class="qr-url" id="qrUrl"></div>
+		<div class="qr-actions">
+		  <button id="qrCloseBtn" class="btn ghost">Schließen</button>
+		</div>
+	  </div>
+	</div>
+	
+<!-- Admin, ausgeblendet, da in Patientenansicht nicht nötig -->
+<div id="miniLogin" class="qr-modal" style="display:none">
+  <div class="qr-card" style="max-width:460px">
+    <h4>Admin-Export</h4>
+
+    <input type="password" id="miniPwd"
+           class="destination-dropdown"
+           placeholder="Admin-Passwort"
+           style="width:100%; margin-top:.25rem;">
+
+    <div class="form-actions">
+      <button id="miniGo" class="btn">Export</button>
+      <button id="miniCancel" class="btn ghost">Abbrechen</button>
+    </div>
+
+    <div id="miniMsg" class="form-msg"></div>
+  </div>
+</div>
+
+
+
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" referrerpolicy="no-referrer"></script>
+    <script src="dijkstra.js?v=2"></script>
+    <script src="wegfinder.js?v=2"></script>
+</body>
+</html>
